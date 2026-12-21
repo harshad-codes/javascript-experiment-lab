@@ -53,52 +53,61 @@
     <main class="dashboard">
 
         <!-- Summary Section -->
-        <section class="summary-section" aria-label="Student Statistics">
-            <div class="summary-card card-total">
-                <div class="summary-card-top">
-                    <h3>Total Students</h3>
-                    <span class="stat-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                    </span>
-                </div>
-                <p id="totalStudents" class="stat-value">0</p>
-                <span class="stat-caption">Active records in session</span>
+        <section class="summary-wrapper" aria-labelledby="summaryHeading">
+            <div class="summary-header">
+                <h2 id="summaryHeading">Summary Statistics</h2>
+                <p class="section-subtitle">Calculated for all current records, including while searching.</p>
             </div>
 
-            <div class="summary-card card-average">
-                <div class="summary-card-top">
-                    <h3>Average Mark</h3>
-                    <span class="stat-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="20" x2="18" y2="10"/>
-                            <line x1="12" y1="20" x2="12" y2="4"/>
-                            <line x1="6" y1="20" x2="6" y2="14"/>
-                        </svg>
-                    </span>
+            <div class="summary-section">
+                <div class="summary-card card-total">
+                    <div class="summary-card-top">
+                        <h3>Total Students</h3>
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="totalStudents" class="stat-value">0</p>
+                    <span class="stat-caption">All current records</span>
                 </div>
-                <p id="averageMark" class="stat-value">0</p>
-                <span class="stat-caption">Calculated out of 100</span>
-            </div>
 
-            <div class="summary-card card-highest">
-                <div class="summary-card-top">
-                    <h3>Highest Mark</h3>
-                    <span class="stat-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="8" r="6"/>
-                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
-                        </svg>
-                    </span>
+                <div class="summary-card card-average">
+                    <div class="summary-card-top">
+                        <h3>Average Mark</h3>
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"/>
+                                <line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="averageMark" class="stat-value">0</p>
+                    <span class="stat-caption">All current records (out of 100)</span>
                 </div>
-                <p id="highestMark" class="stat-value">0</p>
-                <span class="stat-caption">Top score recorded</span>
+
+                <div class="summary-card card-highest">
+                    <div class="summary-card-top">
+                        <h3>Highest Mark</h3>
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="6"/>
+                                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="highestMark" class="stat-value">0</p>
+                    <span class="stat-caption">Top score across all records</span>
+                </div>
             </div>
         </section>
+
+        <p id="message" class="status-message" role="status" aria-live="polite"></p>
 
         <!-- Add Student Section -->
         <section class="card form-section">
@@ -154,42 +163,45 @@
         <div class="card records-panel">
 
             <!-- Search Section -->
-            <section class="search-section">
+            <section class="search-section" aria-labelledby="searchHeading">
                 <div class="section-header-inline">
-                    <h2>Search Records</h2>
+                    <h2 id="searchHeading">Search Records</h2>
                     <p class="section-subtitle">Filter instantly by student name or subject.</p>
                 </div>
 
-                <div class="search-input-wrap">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"/>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                    <input
-                        type="search"
-                        id="searchInput"
-                        placeholder="Search by name or subject..."
-                        aria-label="Search student records by name or subject"
-                    >
+                <div class="search-control">
+                    <label for="searchInput" class="search-label">Search by name or subject</label>
+                    <div class="search-input-wrap">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search by name or subject..."
+                        >
+                    </div>
                 </div>
             </section>
 
             <!-- Student Records -->
-            <section class="records-section">
+            <section class="records-section" aria-labelledby="recordsHeading">
                 <div class="records-heading">
-                    <h2>Student Records</h2>
+                    <h2 id="recordsHeading">Student Records</h2>
+                    <p id="recordCount" class="record-count" role="status" aria-live="polite" aria-atomic="true">Showing 0 of 0 records</p>
                 </div>
 
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
-                                <th class="col-id">ID</th>
-                                <th>Name</th>
-                                <th>Subject</th>
-                                <th class="col-mark">Mark</th>
-                                <th>Grade</th>
-                                <th class="col-action">Action</th>
+                                <th scope="col" class="col-id">ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Subject</th>
+                                <th scope="col" class="col-mark">Mark</th>
+                                <th scope="col">Grade</th>
+                                <th scope="col" class="col-action">Action</th>
                             </tr>
                         </thead>
 
@@ -197,6 +209,18 @@
                             <!-- JavaScript will insert records here -->
                         </tbody>
                     </table>
+                </div>
+
+                <div class="grade-scale" aria-labelledby="gradeScaleHeading">
+                    <h3 id="gradeScaleHeading">Grade Scale</h3>
+                    <ul class="grade-scale-list">
+                        <li><span class="grade-badge grade-a-plus">A+</span><span>90–100</span></li>
+                        <li><span class="grade-badge grade-a">A</span><span>80–&lt;90</span></li>
+                        <li><span class="grade-badge grade-b">B</span><span>70–&lt;80</span></li>
+                        <li><span class="grade-badge grade-c">C</span><span>60–&lt;70</span></li>
+                        <li><span class="grade-badge grade-d">D</span><span>50–&lt;60</span></li>
+                        <li><span class="grade-badge grade-low">Needs practice</span><span>Below 50</span></li>
+                    </ul>
                 </div>
             </section>
 
@@ -245,12 +269,48 @@
             </div>
         </section>
 
-        <p id="message" class="status-message" role="status" aria-live="polite"></p>
+        <!-- JavaScript Concepts Demonstrated -->
+        <section class="card concepts-section" aria-labelledby="conceptsHeading">
+            <div class="section-header">
+                <h2 id="conceptsHeading">JavaScript Concepts Demonstrated</h2>
+                <p class="section-subtitle">How each required concept maps to features in this explorer.</p>
+            </div>
+
+            <ul class="concepts-grid">
+                <li class="concept-item">
+                    <h3>Functions</h3>
+                    <p>Reusable grade, statistics, rendering, search, add, delete, import, export, and reset functions.</p>
+                </li>
+                <li class="concept-item">
+                    <h3>Arrays</h3>
+                    <p>Student records stored and processed as an array using <code>push()</code>, <code>forEach()</code>, <code>filter()</code>, <code>map()</code>, and <code>reduce()</code>.</p>
+                </li>
+                <li class="concept-item">
+                    <h3>Strings</h3>
+                    <p>Trimming, case conversion, and partial-text search using <code>trim()</code>, <code>toLowerCase()</code>, and <code>includes()</code>.</p>
+                </li>
+                <li class="concept-item">
+                    <h3>Objects</h3>
+                    <p>Each student represented using <code>id</code>, <code>name</code>, <code>subject</code>, and <code>mark</code> properties.</p>
+                </li>
+                <li class="concept-item">
+                    <h3>File Handling</h3>
+                    <p>JSON export/import using browser file APIs, JSON conversion, Blob download, and imported-data validation.</p>
+                </li>
+            </ul>
+        </section>
 
     </main>
 
     <footer class="site-footer">
-        <p>JavaScript Experiment Lab &middot; Student Record Explorer</p>
+        <div class="footer-inner">
+            <p>JavaScript Experiment Lab &middot; Student Record Explorer</p>
+            <nav class="footer-links" aria-label="Project links">
+                <a href="https://github.com/harshad-codes/javascript-experiment-lab" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+                <a href="https://github.com/harshad-codes/javascript-experiment-lab/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+                <a href="https://harshad-codes.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+            </nav>
+        </div>
     </footer>
 
     <script src="script.js"></script>

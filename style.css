@@ -37,6 +37,7 @@
     --accent-soft-hover: #bfdbfe;
     --accent-text: #1d4ed8;
     --accent-ring: rgba(37, 99, 235, 0.22);
+    --focus-ring: #1d4ed8;
 
     /* Card Accents */
     --card-total-accent: #2563eb;
@@ -123,6 +124,7 @@
     --accent-soft-hover: rgba(59, 130, 246, 0.28);
     --accent-text: #93c5fd;
     --accent-ring: rgba(96, 165, 250, 0.34);
+    --focus-ring: #93c5fd;
 
     /* Card Accents */
     --card-total-accent: #3b82f6;
@@ -357,6 +359,31 @@ body {
    5. Summary KPI Cards
 ============================ */
 
+.summary-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.summary-header h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.summary-header .section-subtitle {
+    margin-top: 0;
+}
+
 .summary-section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -579,10 +606,15 @@ button,
 }
 
 button:focus-visible,
+a:focus-visible,
 .file-label:focus-visible,
 #importFile:focus-visible + .file-label {
-    outline: 3px solid var(--accent-ring);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
+}
+
+#importFile:focus-visible + .file-label {
+    box-shadow: 0 0 0 5px var(--accent-ring);
 }
 
 .submit-btn {
@@ -595,6 +627,7 @@ button:focus-visible,
 
 .records-panel {
     overflow: hidden;
+    min-width: 0;
 }
 
 .search-section {
@@ -602,21 +635,35 @@ button:focus-visible,
     border-bottom: 1px solid var(--border-color);
     background-color: var(--bg-surface-alt);
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 18px;
     flex-wrap: wrap;
 }
 
 .section-header-inline {
-    min-width: 200px;
+    min-width: 0;
+}
+
+.search-control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    max-width: 400px;
+    min-width: 220px;
+}
+
+.search-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
 }
 
 .search-input-wrap {
     position: relative;
-    flex: 1;
-    max-width: 400px;
-    min-width: 220px;
+    width: 100%;
+    min-width: 0;
 }
 
 .search-icon {
@@ -637,6 +684,7 @@ button:focus-visible,
 
 .records-section {
     padding: 20px 24px 24px;
+    min-width: 0;
 }
 
 .records-heading {
@@ -644,12 +692,28 @@ button:focus-visible,
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px 16px;
+    flex-wrap: wrap;
+}
+
+.record-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    font-variant-numeric: tabular-nums;
 }
 
 /* Student Table */
 
 .table-container {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
 }
@@ -774,6 +838,49 @@ thead th.col-action {
     color: var(--grade-low-fg);
 }
 
+/* Grade Scale Legend */
+
+.grade-scale {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px 16px;
+    flex-wrap: wrap;
+}
+
+.grade-scale h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.grade-scale-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.grade-scale-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.grade-scale-list .grade-badge {
+    padding: 2px 8px;
+    font-size: 0.74rem;
+}
+
 /* Delete Button */
 
 .delete-btn {
@@ -821,19 +928,69 @@ thead th.col-action {
 }
 
 /* ============================
-   10. Status Messages
+   10. Concepts Section
+============================ */
+
+.concepts-section {
+    padding: 22px 24px;
+}
+
+.concepts-section .section-header {
+    margin-bottom: 14px;
+}
+
+.concepts-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+}
+
+.concept-item {
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    min-width: 0;
+}
+
+.concept-item h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    margin-bottom: 4px;
+}
+
+.concept-item p {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+.concept-item code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78em;
+    color: var(--text-primary);
+}
+
+/* ============================
+   11. Status Messages
 ============================ */
 
 .status-message {
+    position: sticky;
+    top: 12px;
+    z-index: 40;
     padding: 12px 16px;
     border-radius: var(--radius-md);
     font-size: 0.9rem;
     font-weight: 600;
     text-align: center;
     border: 1px solid var(--border-color);
+    border-left-width: 4px;
     background-color: var(--bg-surface);
     color: var(--text-primary);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-lg);
 }
 
 .status-message:empty {
@@ -841,28 +998,69 @@ thead th.col-action {
 }
 
 .status-message.is-success {
-    background-color: var(--success-soft);
+    background-color: var(--bg-surface);
+    background-image: linear-gradient(var(--success-soft), var(--success-soft));
     border-color: var(--success-border);
+    border-left-color: var(--success-text);
     color: var(--success-text);
 }
 
 .status-message.is-error {
-    background-color: var(--danger-soft);
+    background-color: var(--bg-surface);
+    background-image: linear-gradient(var(--danger-soft), var(--danger-soft));
     border-color: var(--danger-border);
+    border-left-color: var(--danger-text);
     color: var(--danger-text);
 }
 
 /* ============================
-   11. Footer
+   12. Footer
 ============================ */
 
 .site-footer {
     background-color: var(--bg-footer);
     color: var(--text-footer);
-    text-align: center;
     padding: 18px 16px;
     font-size: 0.85rem;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-inner {
+    max-width: 1160px;
+    width: 92%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+
+.footer-links a {
+    color: #e2e8f0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(147, 197, 253, 0.55);
+    font-weight: 600;
+    border-radius: 4px;
+    transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.footer-links a:hover {
+    color: #93c5fd;
+    text-decoration-color: #93c5fd;
+}
+
+.footer-links a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
 }
 
 /* ============================
@@ -957,7 +1155,8 @@ thead th.col-action {
     }
 
     .form-section,
-    .file-section {
+    .file-section,
+    .concepts-section {
         padding: 18px;
     }
 
@@ -972,13 +1171,32 @@ thead th.col-action {
         gap: 12px;
     }
 
-    .search-input-wrap {
+    .search-control {
         max-width: none;
         min-width: 0;
     }
 
     .records-section {
         padding: 16px 18px 18px;
+    }
+
+    .grade-scale {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .concepts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
     }
 
     .file-actions {
@@ -994,6 +1212,10 @@ thead th.col-action {
 }
 
 @media (max-width: 420px) {
+    .brand-text h1 {
+        font-size: 1.15rem;
+    }
+
     .theme-toggle-label {
         display: none;
     }
@@ -1002,6 +1224,11 @@ thead th.col-action {
         width: 38px;
         height: 38px;
         padding: 0;
+    }
+
+    .status-message {
+        font-size: 0.85rem;
+        padding: 10px 12px;
     }
 }
 

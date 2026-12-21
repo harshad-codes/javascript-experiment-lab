@@ -2,6 +2,10 @@
 
 A browser-based student record management application developed as part of the JavaScript Experiment Lab.
 
+**Live Demo:** https://harshad-codes.github.io/javascript-experiment-lab/  
+**Repository:** https://github.com/harshad-codes/javascript-experiment-lab  
+**Portfolio:** https://harshad-codes.github.io/
+
 ## Project Overview
 
 Student Record Explorer demonstrates the practical implementation of JavaScript functions, arrays, strings, objects and file handling through a simple student-record management system.
@@ -83,12 +87,10 @@ Imported records are validated before being added to the application.
 
 ## How to Run Locally
 
-1. Clone or download this repository.
-2. Navigate to `projects/javascript-experiment-lab/`.
-3. Open `index.html` in a modern web browser.
-4. Alternatively, use the VS Code Live Server extension.
+1. Clone or download this standalone repository.
+2. Open `index.html` in a modern web browser.
 
-No backend server, database, Node.js installation or external library is required.
+No installation, server, database, Node.js, or external library is required.
 
 ## Data Management
 
@@ -100,9 +102,10 @@ Users can export their current records as a JSON file and import that file later
 
 ## Deployment
 
-This project is hosted through GitHub Pages as part of the personal portfolio repository.
+This repository is published through GitHub Pages from the `main` branch and `/(root)`.
 
-Repository: https://github.com/harshad-codes/harshad-codes.github.io
+Live Site: https://harshad-codes.github.io/javascript-experiment-lab/  
+Repository: https://github.com/harshad-codes/javascript-experiment-lab
 
 ## Future Enhancements
 

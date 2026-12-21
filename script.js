@@ -65,6 +65,7 @@ const averageMark = document.getElementById("averageMark");
 const highestMark = document.getElementById("highestMark");
 
 const searchInput = document.getElementById("searchInput");
+const recordCount = document.getElementById("recordCount");
 
 const exportBtn = document.getElementById("exportBtn");
 const importFile = document.getElementById("importFile");
@@ -143,10 +144,23 @@ function findHighestMark() {
    5. FUNCTIONS - DISPLAY RECORDS
 ========================================== */
 
+function updateRecordCount(shownCount, totalCount) {
+
+    if (!recordCount) {
+        return;
+    }
+
+    recordCount.textContent = `Showing ${shownCount} of ${totalCount} records`;
+
+}
+
+
 function renderStudents(records = students) {
 
     // Clear the existing table.
     studentTable.innerHTML = "";
+
+    updateRecordCount(records.length, students.length);
 
     // Display an empty message if no records exist.
     if (records.length === 0) {
@@ -213,6 +227,7 @@ function renderStudents(records = students) {
         deleteButton.type = "button";
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
+        deleteButton.setAttribute("aria-label", `Delete ${student.name} record`);
 
         deleteButton.addEventListener("click", () => {
             deleteStudent(student.id);
@@ -393,45 +408,103 @@ exportBtn.addEventListener("click", function() {
 function validateStudentData(data) {
 
     // Imported data must be an array.
-    if (!Array.isArray(data) || data.length > 10000) {
-        return false;
+    if (!Array.isArray(data)) {
+        return {
+            valid: false,
+            message: "The JSON must be an array of student records."
+        };
+    }
+
+    if (data.length > 10000) {
+        return {
+            valid: false,
+            message: "The JSON array cannot contain more than 10,000 student records."
+        };
     }
 
     const ids = new Set();
 
-    return data.every(student => {
+    for (let i = 0; i < data.length; i++) {
+
+        const student = data[i];
+        const recordNumber = i + 1;
 
         if (
             student === null ||
             typeof student !== "object" ||
             Array.isArray(student)
         ) {
-            return false;
+            return {
+                valid: false,
+                message: `Record ${recordNumber} must be a student object.`
+            };
         }
 
-        const valid =
-            Number.isSafeInteger(student.id) &&
-            student.id > 0 &&
-            typeof student.name === "string" &&
-            student.name.trim().length > 0 &&
-            student.name.trim().length <= 100 &&
-            typeof student.subject === "string" &&
-            student.subject.trim().length > 0 &&
-            student.subject.trim().length <= 100 &&
-            typeof student.mark === "number" &&
-            Number.isFinite(student.mark) &&
-            student.mark >= 0 &&
-            student.mark <= 100;
+        if (!Number.isSafeInteger(student.id) || student.id <= 0) {
+            return {
+                valid: false,
+                message: `Record ${recordNumber} must have a positive whole-number ID.`
+            };
+        }
 
-        if (!valid || ids.has(student.id)) {
-            return false;
+        if (
+            typeof student.name !== "string" ||
+            student.name.trim().length === 0
+        ) {
+            return {
+                valid: false,
+                message: `Record ${recordNumber} has a missing or blank student name.`
+            };
+        }
+
+        if (student.name.trim().length > 100) {
+            return {
+                valid: false,
+                message: `Record ${recordNumber} has a student name longer than 100 characters.`
+            };
+        }
+
+        if (
+            typeof student.subject !== "string" ||
+            student.subject.trim().length === 0
+        ) {
+            return {
+                valid: false,
+                message: `Record ${recordNumber} has a missing or blank subject.`
+            };
+        }
+
+        if (student.subject.trim().length > 100) {
+            return {
+                valid: false,
+                message: `Record ${recordNumber} has a subject longer than 100 characters.`
+            };
+        }
+
+        if (
+            typeof student.mark !== "number" ||
+            !Number.isFinite(student.mark) ||
+            student.mark < 0 ||
+            student.mark > 100
+        ) {
+            return {
+                valid: false,
+                message: `Record ${recordNumber} has an invalid mark or a mark outside 0–100.`
+            };
+        }
+
+        if (ids.has(student.id)) {
+            return {
+                valid: false,
+                message: `Record ${recordNumber} has a duplicate student ID (${student.id}).`
+            };
         }
 
         ids.add(student.id);
 
-        return true;
+    }
 
-    });
+    return { valid: true };
 
 }
 
@@ -461,12 +534,18 @@ importFile.addEventListener("change", async function() {
         const text = await file.text();
 
         // Convert JSON text into JavaScript objects.
-        const importedStudents = JSON.parse(text);
+        let importedStudents;
+        try {
+            importedStudents = JSON.parse(text);
+        } catch {
+            throw new Error("The file is not valid JSON.");
+        }
 
         // Validate before updating existing records.
-        if (!validateStudentData(importedStudents)) {
+        const validation = validateStudentData(importedStudents);
+        if (!validation.valid) {
 
-            throw new Error("Invalid student record data.");
+            throw new Error(validation.message);
 
         }
 
