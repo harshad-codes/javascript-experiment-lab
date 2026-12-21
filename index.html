@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,123 +9,248 @@
 </head>
 <body>
 
-    <header>
-        <h1>Student Record Explorer</h1>
-        <p>JavaScript Experiment Lab</p>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Student Record Explorer</h1>
+                    <p>JavaScript Experiment Lab</p>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                id="themeToggle"
+                class="theme-toggle"
+                aria-label="Toggle dark mode"
+                aria-pressed="false"
+            >
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="theme-toggle-label">Dark Mode</span>
+            </button>
+        </div>
     </header>
 
-    <main>
+    <main class="dashboard">
+
+        <!-- Summary Section -->
+        <section class="summary-section" aria-label="Student Statistics">
+            <div class="summary-card card-total">
+                <div class="summary-card-top">
+                    <h3>Total Students</h3>
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </span>
+                </div>
+                <p id="totalStudents" class="stat-value">0</p>
+                <span class="stat-caption">Active records in session</span>
+            </div>
+
+            <div class="summary-card card-average">
+                <div class="summary-card-top">
+                    <h3>Average Mark</h3>
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </span>
+                </div>
+                <p id="averageMark" class="stat-value">0</p>
+                <span class="stat-caption">Calculated out of 100</span>
+            </div>
+
+            <div class="summary-card card-highest">
+                <div class="summary-card-top">
+                    <h3>Highest Mark</h3>
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="6"/>
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                        </svg>
+                    </span>
+                </div>
+                <p id="highestMark" class="stat-value">0</p>
+                <span class="stat-caption">Top score recorded</span>
+            </div>
+        </section>
 
         <!-- Add Student Section -->
-        <section class="form-section">
-            <h2>Add Student Record</h2>
+        <section class="card form-section">
+            <div class="section-header">
+                <h2>Add Student Record</h2>
+                <p class="section-subtitle">Enter student details to automatically calculate grades and refresh statistics.</p>
+            </div>
 
             <form id="studentForm">
-                <input
-                    type="text"
-                    id="studentName"
-                    placeholder="Student Name"
-                    required
-                >
+                <div class="form-field">
+                    <label for="studentName">Student Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="e.g. Kavya Nair"
+                        required
+                    >
+                </div>
 
-                <input
-                    type="text"
-                    id="studentSubject"
-                    placeholder="Subject"
-                    required
-                >
+                <div class="form-field">
+                    <label for="studentSubject">Subject</label>
+                    <input
+                        type="text"
+                        id="studentSubject"
+                        placeholder="e.g. Computer Science"
+                        required
+                    >
+                </div>
 
-                <input
-                    type="number"
-                    id="studentMark"
-                    placeholder="Mark (0-100)"
-                    min="0"
-                    max="100"
-                    required
-                >
+                <div class="form-field">
+                    <label for="studentMark">Mark (0–100)</label>
+                    <input
+                        type="number"
+                        id="studentMark"
+                        placeholder="0 - 100"
+                        min="0"
+                        max="100"
+                        required
+                    >
+                </div>
 
-                <button type="submit">Add Student</button>
+                <button type="submit" class="btn btn-primary submit-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    <span>Add Student</span>
+                </button>
             </form>
         </section>
 
-        <!-- Summary Section -->
-        <section class="summary-section">
-            <div class="summary-card">
-                <h3>Total Students</h3>
-                <p id="totalStudents">0</p>
-            </div>
+        <!-- Unified Records Panel (Search + Table) -->
+        <div class="card records-panel">
 
-            <div class="summary-card">
-                <h3>Average Mark</h3>
-                <p id="averageMark">0</p>
-            </div>
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="section-header-inline">
+                    <h2>Search Records</h2>
+                    <p class="section-subtitle">Filter instantly by student name or subject.</p>
+                </div>
 
-            <div class="summary-card">
-                <h3>Highest Mark</h3>
-                <p id="highestMark">0</p>
-            </div>
-        </section>
+                <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by name or subject..."
+                        aria-label="Search student records by name or subject"
+                    >
+                </div>
+            </section>
 
-        <!-- Search Section -->
-        <section class="search-section">
-            <h2>Search Records</h2>
+            <!-- Student Records -->
+            <section class="records-section">
+                <div class="records-heading">
+                    <h2>Student Records</h2>
+                </div>
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search by name or subject..."
-            >
-        </section>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="col-id">ID</th>
+                                <th>Name</th>
+                                <th>Subject</th>
+                                <th class="col-mark">Mark</th>
+                                <th>Grade</th>
+                                <th class="col-action">Action</th>
+                            </tr>
+                        </thead>
 
-        <!-- Student Records -->
-        <section class="records-section">
-            <h2>Student Records</h2>
+                        <tbody id="studentTable">
+                            <!-- JavaScript will insert records here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Subject</th>
-                            <th>Mark</th>
-                            <th>Grade</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="studentTable">
-                        <!-- JavaScript will insert records here -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
+        </div>
 
         <!-- File Handling -->
-        <section class="file-section">
-            <h2>Data Management</h2>
+        <section class="card file-section">
+            <div class="section-header">
+                <h2>Data Management</h2>
+                <p class="section-subtitle">Export current records as JSON, import validated JSON files, or restore sample data.</p>
+            </div>
 
-            <button id="exportBtn">Export JSON</button>
+            <div class="file-actions">
+                <button type="button" id="exportBtn" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Export JSON</span>
+                </button>
 
-            <label for="importFile" class="file-label">
-                Import JSON
-            </label>
+                <input
+                    type="file"
+                    id="importFile"
+                    class="sr-only"
+                    accept=".json,application/json"
+                >
 
-            <input
-                type="file"
-                id="importFile"
-                accept=".json,application/json"
-            >
+                <label for="importFile" class="btn btn-secondary file-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Import JSON</span>
+                </label>
 
-            <button id="resetBtn">Reset Sample Data</button>
+                <button type="button" id="resetBtn" class="btn btn-slate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="1 4 1 10 7 10"/>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                    <span>Reset Sample Data</span>
+                </button>
+            </div>
         </section>
 
-        <p id="message" role="status" aria-live="polite"></p>
+        <p id="message" class="status-message" role="status" aria-live="polite"></p>
 
     </main>
 
-    <footer>
-        <p>JavaScript Experiment Lab | Student Record Explorer</p>
+    <footer class="site-footer">
+        <p>JavaScript Experiment Lab &middot; Student Record Explorer</p>
     </footer>
 
     <script src="script.js"></script>

@@ -71,6 +71,7 @@ const importFile = document.getElementById("importFile");
 const resetBtn = document.getElementById("resetBtn");
 
 const message = document.getElementById("message");
+const themeToggle = document.getElementById("themeToggle");
 
 
 /* ==========================================
@@ -88,6 +89,18 @@ function getGrade(mark) {
     if (mark >= 50) return "D";
 
     return "Needs practice";
+}
+
+function getGradeClass(grade) {
+
+    switch (grade) {
+        case "A+": return "grade-a-plus";
+        case "A": return "grade-a";
+        case "B": return "grade-b";
+        case "C": return "grade-c";
+        case "D": return "grade-d";
+        default: return "grade-low";
+    }
 }
 
 
@@ -143,7 +156,7 @@ function renderStudents(records = students) {
 
         cell.colSpan = 6;
         cell.textContent = "No student records found.";
-        cell.style.textAlign = "center";
+        cell.className = "empty-state";
 
         row.appendChild(cell);
         studentTable.appendChild(row);
@@ -155,29 +168,49 @@ function renderStudents(records = students) {
     records.forEach(student => {
 
         const row = document.createElement("tr");
+        const grade = getGrade(student.mark);
 
         const values = [
             student.id,
             student.name,
             student.subject,
             student.mark,
-            getGrade(student.mark)
+            grade
+        ];
+
+        const cellClasses = [
+            "col-id",
+            "col-name",
+            "col-subject",
+            "col-mark",
+            "col-grade"
         ];
 
         // Create table cells safely using textContent.
-        values.forEach(value => {
+        values.forEach((value, index) => {
 
             const cell = document.createElement("td");
-            cell.textContent = value;
+            cell.className = cellClasses[index];
+
+            if (index === 4) {
+                const badge = document.createElement("span");
+                badge.className = `grade-badge ${getGradeClass(value)}`;
+                badge.textContent = value;
+                cell.appendChild(badge);
+            } else {
+                cell.textContent = value;
+            }
 
             row.appendChild(cell);
         });
 
         // Create delete button.
         const actionCell = document.createElement("td");
+        actionCell.className = "col-action";
 
         const deleteButton = document.createElement("button");
 
+        deleteButton.type = "button";
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
 
@@ -499,15 +532,80 @@ function showMessage(text, isError = false) {
 
     message.textContent = text;
 
-    message.style.color = isError ? "#dc2626" : "#15803d";
+    message.className = isError
+        ? "status-message is-error"
+        : "status-message is-success";
 
 }
 
 
 /* ==========================================
-   16. INITIALISE APPLICATION
+   16. THEME TOGGLE (LIGHT / DARK MODE)
 ========================================== */
 
-// Display sample records when the page loads.
+function getPreferredTheme() {
 
+    try {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+            return savedTheme;
+        }
+    } catch {
+        // Ignore storage access errors.
+    }
+
+    return window.matchMedia &&
+           window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+}
+
+function applyTheme(theme) {
+
+    const isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+
+    if (!themeToggle) {
+        return;
+    }
+
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    const label = themeToggle.querySelector(".theme-toggle-label");
+    if (label) {
+        label.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+}
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", function() {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme") === "dark"
+                ? "dark"
+                : "light";
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+        applyTheme(nextTheme);
+
+        try {
+            localStorage.setItem("theme", nextTheme);
+        } catch {
+            // Ignore storage access errors.
+        }
+    });
+}
+
+
+/* ==========================================
+   17. INITIALISE APPLICATION
+========================================== */
+
+// Apply saved or preferred theme and display sample records on load.
+
+applyTheme(getPreferredTheme());
 refreshApplication();
