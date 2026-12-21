@@ -1,0 +1,295 @@
+
+/* ============================
+   1. Global Styles
+============================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* ============================
+   2. Header
+============================ */
+
+header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #dbeafe;
+    font-size: 15px;
+}
+
+/* ============================
+   3. Main Container
+============================ */
+
+main {
+    max-width: 1100px;
+    width: 90%;
+    margin: 30px auto;
+}
+
+/* ============================
+   4. Section Styles
+============================ */
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+/* ============================
+   5. Student Form
+============================ */
+
+#studentForm {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ============================
+   6. Buttons
+============================ */
+
+button,
+.file-label {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-block;
+    text-align: center;
+}
+
+button:hover,
+.file-label:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+.file-label:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ============================
+   7. Summary Cards
+============================ */
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid #2563eb;
+}
+
+.summary-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.summary-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #172554;
+}
+
+/* ============================
+   8. Search
+============================ */
+
+#searchInput {
+    max-width: 500px;
+}
+
+/* ============================
+   9. Student Table
+============================ */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Delete button */
+
+.delete-btn {
+    background: #dc2626;
+    padding: 7px 12px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* ============================
+   10. File Management
+============================ */
+
+.file-section {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.file-section h2 {
+    width: 100%;
+}
+
+#importFile {
+    display: none;
+}
+
+.file-label {
+    cursor: pointer;
+}
+
+#resetBtn {
+    background: #475569;
+}
+
+#resetBtn:hover {
+    background: #334155;
+}
+
+/* ============================
+   11. Messages
+============================ */
+
+#message {
+    text-align: center;
+    font-weight: 600;
+    margin: 15px 0;
+    color: #15803d;
+}
+
+/* ============================
+   12. Footer
+============================ */
+
+footer {
+    background: #172554;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+/* ============================
+   13. Responsive Design
+============================ */
+
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    #studentForm {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .file-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

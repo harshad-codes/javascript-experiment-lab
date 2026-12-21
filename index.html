@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Record Explorer - JavaScript Experiment Lab">
+    <title>Student Record Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Student Record Explorer</h1>
+        <p>JavaScript Experiment Lab</p>
+    </header>
+
+    <main>
+
+        <!-- Add Student Section -->
+        <section class="form-section">
+            <h2>Add Student Record</h2>
+
+            <form id="studentForm">
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Student Name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="studentSubject"
+                    placeholder="Subject"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="studentMark"
+                    placeholder="Mark (0-100)"
+                    min="0"
+                    max="100"
+                    required
+                >
+
+                <button type="submit">Add Student</button>
+            </form>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="summary-section">
+            <div class="summary-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Average Mark</h3>
+                <p id="averageMark">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Highest Mark</h3>
+                <p id="highestMark">0</p>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <h2>Search Records</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by name or subject..."
+            >
+        </section>
+
+        <!-- Student Records -->
+        <section class="records-section">
+            <h2>Student Records</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Mark</th>
+                            <th>Grade</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+                        <!-- JavaScript will insert records here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- File Handling -->
+        <section class="file-section">
+            <h2>Data Management</h2>
+
+            <button id="exportBtn">Export JSON</button>
+
+            <label for="importFile" class="file-label">
+                Import JSON
+            </label>
+
+            <input
+                type="file"
+                id="importFile"
+                accept=".json,application/json"
+            >
+
+            <button id="resetBtn">Reset Sample Data</button>
+        </section>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </main>
+
+    <footer>
+        <p>JavaScript Experiment Lab | Student Record Explorer</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
